@@ -1,0 +1,16 @@
+.charts-section {
+  display: flex;
+  flex-wrap: wrap; /* Ensures responsiveness */
+  justify-content: space-around; /* Evenly spaced charts */
+  margin-top: 20px;
+  gap: 20px; /* Add space between charts */
+}
+
+.chart-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  flex: 1 1 45%; /* Take up 45% of the width */
+  max-width: 600px; /* Limit maximum size */
+}
