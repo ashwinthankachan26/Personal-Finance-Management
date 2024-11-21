@@ -20,9 +20,10 @@ public interface SavingsGoalRepository extends JpaRepository<SavingsGoal, Intege
     /**
      * Find all savings goals for a user that have not been achieved (currentAmount < targetAmount).
      * @param userId The ID of the user.
+     * @param targetAmount The target amount to compare against.
      * @return A list of unachieved savings goals for the user.
      */
-    List<SavingsGoal> findByUser_UserIdAndCurrentAmountLessThanTargetAmount(Integer userId);
+    List<SavingsGoal> findByUser_UserIdAndCurrentAmountLessThan(Integer userId, Double targetAmount);
 
     /**
      * Find savings goals for a specific user that are due before a target date.
