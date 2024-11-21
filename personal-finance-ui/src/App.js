@@ -4,27 +4,20 @@ import Header from "./components/Header";
 import StatisticsCards from "./components/StatisticsCards";
 import ExpenseChart from "./components/ExpenseChart";
 import BudgetChart from "./components/BudgetChart";
-
+import Dashboard from "./components/Dashboard";
+import Login from "./components/Login";
 import "./styles/App.css";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-function App() {
+const App = () => {
   return (
-    <div className="app">
-      <Sidebar />
-      <div className="main-content">
-        <Header />
-        <StatisticsCards />
-        <div className="charts-section">
-          <div className="chart-container">
-            <ExpenseChart />
-          </div>
-          <div className="chart-container">
-            <BudgetChart />
-          </div>
-        </div>
-      </div>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
