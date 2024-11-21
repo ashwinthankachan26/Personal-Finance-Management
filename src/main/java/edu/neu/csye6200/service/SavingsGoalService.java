@@ -32,7 +32,7 @@ public class SavingsGoalService {
 
     // Get unachieved savings goals for a user
     public List<SavingsGoal> getUnachievedSavingsGoalsByUserId(Integer userId) {
-        return savingsGoalRepository.findByUser_UserIdAndCurrentAmountLessThanTargetAmount(userId);
+        return savingsGoalRepository.findByUser_UserIdAndCurrentAmountLessThan(userId, Double.MAX_VALUE);
     }
 
     // Get savings goals due before a certain date for a user
