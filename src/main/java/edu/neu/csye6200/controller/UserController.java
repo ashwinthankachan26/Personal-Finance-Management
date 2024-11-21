@@ -43,4 +43,23 @@ public class UserController {
         userService.deleteUserById(id);
         return ResponseEntity.noContent().build();
     }
+
+    // Test adding a sample user and printing it to console
+//    @GetMapping("/testAddUser")
+//    public ResponseEntity<String> testAddUser() {
+//        // Create a sample user
+//        User testUser = new User();
+//        testUser.setName("Test User 2");
+//        testUser.setEmail("testuse2r@example.com");
+//        testUser.setPassword("password1234");
+//
+//        // Save the user to the database
+//        User savedUser = userService.saveUser(testUser);
+//
+//        // Print the saved user to the console
+//        System.out.println("Saved User: " + savedUser);
+//
+//        // Return a response to indicate success
+//        return ResponseEntity.ok("User added successfully. Check the console for details.");
+//    }
 }
