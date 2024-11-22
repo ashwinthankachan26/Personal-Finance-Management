@@ -8,8 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/users") // Base path for user-related operations
 public class UserController {
 
     @Autowired
@@ -43,6 +44,9 @@ public class UserController {
         userService.deleteUserById(id);
         return ResponseEntity.noContent().build();
     }
+}
+
+
 
     // Test adding a sample user and printing it to console
 //    @GetMapping("/testAddUser")
@@ -62,4 +66,3 @@ public class UserController {
 //        // Return a response to indicate success
 //        return ResponseEntity.ok("User added successfully. Check the console for details.");
 //    }
-}
