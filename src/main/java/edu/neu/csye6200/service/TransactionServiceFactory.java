@@ -21,13 +21,15 @@ public class TransactionServiceFactory {
     // Factory method with switch case
     public Object createService(String serviceType, TransactionRepository transactionRepository) {
         switch (serviceType.toLowerCase()) {
-            case "transactionservice":
-                TransactionService transactionService = new TransactionService();
-                transactionService.setTransactionRepository(transactionRepository);
-                return transactionService;
+            case "incomeservice":
+                IncomeService incomeService = new IncomeService();
+                incomeService.setTransactionRepository(transactionRepository);
+                return incomeService;
 
-            case "anotherservice":
-                return new AnotherService(); // Example of another service creation
+            case "expenseservice":
+                ExpenseService expenseService = new ExpenseService();
+                expenseService.setTransactionRepository(transactionRepository);
+                return expenseService;
 
             default:
                 throw new IllegalArgumentException("Invalid service type: " + serviceType);

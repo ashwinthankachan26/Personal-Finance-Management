@@ -17,6 +17,8 @@ public interface TransactionRepository extends JpaRepository<Transaction, Intege
      */
     List<Transaction> findByUser_UserId(Integer userId);
 
+    List<Transaction> findByType(String type);
+
     /**
      * Find all transactions for a specific user within a date range.
      * @param userId The ID of the user.
