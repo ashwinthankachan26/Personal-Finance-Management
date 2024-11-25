@@ -13,8 +13,14 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Login />} />
+        {/* Login Route */}
+        <Route path="/login" element={<Login />} />
+
+        {/* Dashboard Route */}
         <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* Default Route */}
+        <Route path="/" element={<Login />} />
       </Routes>
     </Router>
   );

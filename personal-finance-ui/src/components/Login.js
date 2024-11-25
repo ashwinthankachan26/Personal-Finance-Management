@@ -1,33 +1,45 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
-import axios from "axios"; // Import axios
-import { TextField, Button, Typography, Box, Alert } from "@mui/material"; // Import Material UI components
-import "../styles/Login.css"; // Import CSS file
+import React, { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import axios from "axios";
+import { TextField, Button, Typography, Box, Alert } from "@mui/material";
+import "../styles/Login.css";
 
 const Login = () => {
-  const [email, setEmail] = useState(""); // State for email
-  const [password, setPassword] = useState(""); // State for password
-  const [error, setError] = useState(""); // State for error messages
-  const navigate = useNavigate(); // Initialize useNavigate
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [logoutMessage, setLogoutMessage] = useState(""); // State for logout message
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    // Check if there is a logout message in location.state
+    if (location.state?.message) {
+      setLogoutMessage(location.state.message);
+      // Clear the message after 5 seconds
+      const timer = setTimeout(() => {
+        setLogoutMessage("");
+      }, 1000);
+      // Cleanup the timer
+      return () => clearTimeout(timer);
+    }
+  }, [location.state]);
 
   // Handler for login
   const handleLogin = async (event) => {
-    event.preventDefault(); // Prevent default form submission
+    event.preventDefault();
 
     try {
       const response = await axios.post("http://localhost:8080/auth/login", {
-                               email,
-                               password,
+        email,
+        password,
       });
 
-
       if (response.status === 200) {
-        // Save user data (or token) to localStorage for session management
         localStorage.setItem("user", JSON.stringify(response.data));
-        navigate("/dashboard"); // Redirect to Dashboard
+        navigate("/dashboard");
       }
     } catch (error) {
-      // Handle invalid credentials
       setError("Invalid email or password");
     }
   };
@@ -41,7 +53,9 @@ const Login = () => {
         <Typography variant="body1" className="login-subtitle">
           Please log in to your account
         </Typography>
-        {error && <Alert severity="error">{error}</Alert>} {/* Display error */}
+        {/* Display logout success message */}
+        {logoutMessage && <Alert severity="success">{logoutMessage}</Alert>}
+        {error && <Alert severity="error">{error}</Alert>}
         <form className="login-form" onSubmit={handleLogin}>
           <TextField
             label="Email"
@@ -51,7 +65,7 @@ const Login = () => {
             margin="normal"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)} // Update email state
+            onChange={(e) => setEmail(e.target.value)}
           />
           <TextField
             label="Password"
@@ -61,7 +75,7 @@ const Login = () => {
             margin="normal"
             required
             value={password}
-            onChange={(e) => setPassword(e.target.value)} // Update password state
+            onChange={(e) => setPassword(e.target.value)}
           />
           <Button
             type="submit"
