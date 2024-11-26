@@ -14,11 +14,15 @@ public class LoginController {
     private UserRepository userRepository;
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody User user) {
+    public ResponseEntity<?> login(@RequestBody User user) {
         return userRepository.findByEmail(user.getEmail())
                 .map(existingUser -> {
                     if (existingUser.getPassword().equals(user.getPassword())) {
-                        return ResponseEntity.ok("Login successful");
+                        // Return only the name and email fields
+                        User responseUser = new User();
+                        responseUser.setName(existingUser.getName());
+                        responseUser.setEmail(existingUser.getEmail());
+                        return ResponseEntity.ok(responseUser);
                     } else {
                         return ResponseEntity.status(401).body("Invalid password");
                     }
