@@ -16,18 +16,23 @@ const SignUp = () => {
     event.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:3000/auth/signup", {
+      const response = await axios.post("http://localhost:8080/auth/signup", {
         name,
         email,
         password,
       });
 
-      if (response.status === 200) {
+      if (response.status === 201) {
         setSuccess("Account created successfully! Redirecting to login...");
         setTimeout(() => navigate("/"), 2000); // Redirect to login page after success
       }
     } catch (error) {
-      setError("Failed to create an account. Please try again.");
+      if (error.response && error.response.status === 409) {
+        setError("Email is already registered.");
+      } else {
+        setError("Failed to create an account. Please try again.");
+      }
+      setSuccess(""); // Clear success message on error
     }
   };
 
