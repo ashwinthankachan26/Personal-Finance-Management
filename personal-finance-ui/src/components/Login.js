@@ -44,6 +44,11 @@ const Login = () => {
     }
   };
 
+  // Navigate to the signup page
+  const goToSignUp = () => {
+    navigate("/register");
+  };
+
   return (
     <div className="login-page">
       <Box className="login-container">
@@ -88,7 +93,10 @@ const Login = () => {
           </Button>
         </form>
         <Typography variant="body2" className="login-footer">
-          Don't have an account? <a href="/register">Sign up</a>
+          Don't have an account?{" "}
+          <Button onClick={goToSignUp} color="primary" size="small">
+            Sign up
+          </Button>
         </Typography>
       </Box>
     </div>

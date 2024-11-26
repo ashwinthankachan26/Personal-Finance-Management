@@ -6,6 +6,7 @@ import ExpenseChart from "./components/ExpenseChart";
 import BudgetChart from "./components/BudgetChart";
 import Dashboard from "./components/Dashboard";
 import Login from "./components/Login";
+import SignUp from "./components/SignUp"; // Import the SignUp component
 import "./styles/App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -16,10 +17,13 @@ const App = () => {
         {/* Login Route */}
         <Route path="/login" element={<Login />} />
 
+        {/* SignUp Route */}
+        <Route path="/register" element={<SignUp />} /> {/* Added route for SignUp */}
+
         {/* Dashboard Route */}
         <Route path="/dashboard" element={<Dashboard />} />
 
-        {/* Default Route */}
+        {/* Default Route (login page when accessing root) */}
         <Route path="/" element={<Login />} />
       </Routes>
     </Router>
