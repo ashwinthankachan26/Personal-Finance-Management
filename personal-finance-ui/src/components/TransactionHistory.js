@@ -12,17 +12,17 @@ const TransactionsHistory = () => {
     const fetchTransactions = async () => {
       try {
         // Retrieve the logged-in user ID from localStorage
-        const user = JSON.parse(localStorage.getItem("user")); // Parse the user object
-        const userId = user?.userId; // Assuming your user object contains a "userId" field
-
-        if (!userId) {
-          setError("No logged-in user found. Please log in first.");
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (!user || !user.userId) {
+          setError("User not logged in");
           setLoading(false);
           return;
         }
 
+        const userID = user.userId;
+
         // Fetch transactions for the specific user
-        const response = await axios.get(`/transactions/user/${userId}`);
+        const response = await axios.get(`http://localhost:8080/transactions/user/${userID}`);
 
         // If no transactions are found, it will still return an empty array
         setTransactions(response.data);
