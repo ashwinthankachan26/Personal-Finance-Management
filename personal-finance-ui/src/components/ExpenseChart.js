@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Tooltip, Cell, Legend } from "recharts";
+import axios from "axios";
+
 
 const COLORS = ["#f87171", "#60a5fa", "#fbbf24", "#34d399"];
 
@@ -9,55 +11,45 @@ const ExpenseChart = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchTransactions = async () => {
-      const user = JSON.parse(localStorage.getItem("user"));
-      if (!user || !user.userId) {
-        setError("User not logged in");
-        setLoading(false);
-        return;
-      }
+  const fetchTransactions = async () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user || !user.userId) {
+      setError("User not logged in");
+      setLoading(false);
+      return;
+    }
 
-      const userID = user.userId;
+    const userID = user.userId;
+    console.log("Logged-in User ID:", userID);
 
-      try {
-        const response = await fetch(`/transactions/user/${userID}`, {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        });
+    try {
+      const response = await axios.get(`http://localhost:8080/transactions/user/${userID}`);
 
-        console.log("Raw response:", response);
+      console.log("API Response Status:", response.status);
+      console.log("Fetched Transactions:", response.data);
 
-        if (!response.ok) {
-          const errorText = await response.text();
-          console.error("Error response body:", errorText);
-          throw new Error(`Failed to fetch transactions: ${errorText}`);
+      // Group transactions by category
+      const groupedData = response.data.reduce((acc, transaction) => {
+        const category = transaction.category || "Other";
+        const amount = transaction.amount;
+
+        if (!acc[category]) {
+          acc[category] = { name: category, value: 0 };
         }
 
-        const transactions = await response.json();
-        console.log("Fetched transactions:", transactions);
+        acc[category].value += amount;
+        return acc;
+      }, {});
 
-        const groupedData = transactions.reduce((acc, transaction) => {
-          const category = transaction.category || "Other";
-          const amount = transaction.amount;
-
-          if (!acc[category]) {
-            acc[category] = { name: category, value: 0 };
-          }
-          acc[category].value += amount;
-
-          return acc;
-        }, {});
-
-        setData(Object.values(groupedData));
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
+      console.log("Grouped Data for Chart:", Object.values(groupedData));
+      setData(Object.values(groupedData));
+    } catch (err) {
+      console.error("Error Fetching Transactions:", err.message);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
     fetchTransactions();
   }, []);
 
@@ -67,7 +59,7 @@ const ExpenseChart = () => {
   return (
     <div className="chart-container">
       <h3>Expense Distribution</h3>
-      <PieChart width={300} height={300}>
+      <PieChart width={350} height={400}>
         <Pie
           data={data}
           cx="50%"
