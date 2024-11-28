@@ -15,7 +15,7 @@ const Sidebar = () => {
 
   // Define the menu items with routes
   const menuItems = [
-    { text: "Dashboard", icon: <DashboardIcon />, route: "/" },
+    { text: "Dashboard", icon: <DashboardIcon />, route: "/dashboard" },
     { text: "Transactions History", icon: <HistoryIcon />, route: "/transactions-history" },
     { text: "New Transaction", icon: <AddCircleOutlineIcon />, route: "/new-transaction" },
 //    { text: "Settings", icon: <SettingsIcon />, route: "/settings" },
