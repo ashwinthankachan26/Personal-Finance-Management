@@ -2,6 +2,7 @@ package edu.neu.csye6200.service;
 
 import edu.neu.csye6200.models.Transaction;
 import edu.neu.csye6200.repository.TransactionRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -11,9 +12,11 @@ import java.util.Optional;
 @Service
 public class TransactionService {
 
+    @Autowired
     private TransactionRepository transactionRepository;
 
     // Setter for TransactionRepository (for manual injection)
+    @Autowired
     public void setTransactionRepository(TransactionRepository transactionRepository) {
         this.transactionRepository = transactionRepository;
     }
