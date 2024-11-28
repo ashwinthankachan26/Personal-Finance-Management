@@ -18,7 +18,7 @@ const Sidebar = () => {
     { text: "Dashboard", icon: <DashboardIcon />, route: "/" },
     { text: "Transactions History", icon: <HistoryIcon />, route: "/transactions-history" },
     { text: "New Transaction", icon: <AddCircleOutlineIcon />, route: "/new-transaction" },
-    { text: "Settings", icon: <SettingsIcon />, route: "/settings" },
+//    { text: "Settings", icon: <SettingsIcon />, route: "/settings" },
     { text: "Log Out", icon: <LogoutIcon />, route: "/login" },
   ];
 

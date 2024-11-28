@@ -36,6 +36,7 @@ const Login = () => {
       });
 
       if (response.status === 200) {
+        console.log("Login Response Data:", response.data); // Print response data to the console
         localStorage.setItem("user", JSON.stringify(response.data));
         navigate("/dashboard");
       }

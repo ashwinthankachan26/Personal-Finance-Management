@@ -21,8 +21,10 @@ public class LoginController {
                     if (existingUser.getPassword().equals(user.getPassword())) {
                         // Return only the name and email fields
                         User responseUser = new User();
+                        responseUser.setUserId(existingUser.getUserId());
                         responseUser.setName(existingUser.getName());
                         responseUser.setEmail(existingUser.getEmail());
+                        System.out.println(responseUser.getUserId());
                         return ResponseEntity.ok(responseUser);
                     } else {
                         return ResponseEntity.status(401).body("Invalid password");
