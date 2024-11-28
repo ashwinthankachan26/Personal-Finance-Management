@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Table, TableBody, TableCell, TableHead, TableRow, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import Sidebar from "./Sidebar";
+import "../styles/TransactionHistory.css"; // Import the CSS file
 
 const TransactionsHistory = () => {
   const [transactions, setTransactions] = useState([]);
@@ -11,7 +12,6 @@ const TransactionsHistory = () => {
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        // Retrieve the logged-in user ID from localStorage
         const user = JSON.parse(localStorage.getItem("user"));
         if (!user || !user.userId) {
           setError("User not logged in");
@@ -21,10 +21,7 @@ const TransactionsHistory = () => {
 
         const userID = user.userId;
 
-        // Fetch transactions for the specific user
         const response = await axios.get(`http://localhost:8080/transactions/user/${userID}`);
-
-        // If no transactions are found, it will still return an empty array
         setTransactions(response.data);
         setLoading(false);
       } catch (err) {
@@ -47,13 +44,16 @@ const TransactionsHistory = () => {
 
   return (
     <div className="TransactionHistory-container">
+      {/* Sidebar stays on the left */}
       <Sidebar />
-      <div style={{ padding: "20px" }}>
-        <Typography variant="h5" gutterBottom>
+
+      {/* Content area (table) */}
+      <div className="transaction-table-container">
+        <Typography variant="h5" gutterBottom className="transaction-header">
           Transactions History
         </Typography>
-        <Paper elevation={3} style={{ padding: "20px" }}>
-          <Table>
+        <Paper elevation={3} className="transaction-paper">
+          <Table className="transaction-table">
             <TableHead>
               <TableRow>
                 <TableCell>Date</TableCell>
