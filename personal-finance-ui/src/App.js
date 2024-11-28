@@ -7,6 +7,8 @@ import BudgetChart from "./components/BudgetChart";
 import Dashboard from "./components/Dashboard";
 import Login from "./components/Login";
 import SignUp from "./components/SignUp"; // Import the SignUp component
+import NewTransaction from "./components/NewTransaction";
+import TransactionHistory from "./components/TransactionHistory";
 import "./styles/App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -22,6 +24,12 @@ const App = () => {
 
         {/* Dashboard Route */}
         <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* NewTransaction Route */}
+        <Route path="/new-transaction" element={<NewTransaction />} />
+
+        {/*transactions-history*/}
+        <Route path = "/transactions-history" element={<TransactionHistory />} />
 
         {/* Default Route (login page when accessing root) */}
         <Route path="/" element={<Login />} />
