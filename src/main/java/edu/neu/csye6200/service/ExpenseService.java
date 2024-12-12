@@ -1,7 +1,7 @@
 package edu.neu.csye6200.service;
 
+import edu.neu.csye6200.models.Transaction;
 import edu.neu.csye6200.repository.TransactionRepository;
-
 public class ExpenseService {
 
     private TransactionRepository transactionRepository;
@@ -10,9 +10,9 @@ public class ExpenseService {
         this.transactionRepository = transactionRepository;
     }
 
-    // Example method to add expense
-    public void addExpense(String description, double amount) {
-        System.out.println("Expense added: " + description + " - $" + amount);
-        // Add logic to interact with TransactionRepository to save expense
+    public void addExpense(Transaction transaction) {
+        System.out.println("Expense added: " + transaction.getDescription() + " - $" + transaction.getAmount());
+        transactionRepository.save(transaction);
     }
 }
+

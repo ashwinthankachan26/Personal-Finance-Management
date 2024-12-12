@@ -21,12 +21,12 @@ public class TransactionServiceFactory {
     // Factory method with switch case
     public Object createService(String serviceType, TransactionRepository transactionRepository) {
         switch (serviceType.toLowerCase()) {
-            case "incomeservice":
+            case "creditservice":
                 IncomeService incomeService = new IncomeService();
                 incomeService.setTransactionRepository(transactionRepository);
                 return incomeService;
 
-            case "expenseservice":
+            case "debitservice":
                 ExpenseService expenseService = new ExpenseService();
                 expenseService.setTransactionRepository(transactionRepository);
                 return expenseService;

@@ -8,45 +8,46 @@ import axios from "axios";
 
 import "../styles/StatisticsCards.css";
 
-const StatisticsCards = () => {
+const StatisticsCards = ({ selectedDate }) => {
   const [stats, setStats] = useState({});
 
   useEffect(() => {
-    const fetchTransactionData = async () => {
-      try {
-        const user = JSON.parse(localStorage.getItem("user"));
-        if (!user || !user.userId) {
-          throw new Error("User not logged in");
-        }
+    const fetchStats = async () => {
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user || !user.userId) return;
 
-        const userID = user.userId;
-        const response = await axios.get(`http://localhost:8080/transactions/user/${userID}`);
+      try {
+        const response = await axios.get(`http://localhost:8080/transactions/user/${user.userId}`);
         const transactions = response.data;
 
-        let income = 0; // Credit (income)
-        let expense = 0; // Debit (expense)
-        let cashInHand = 0;
-        let transactionsCount = transactions.length;
-
-        transactions.forEach((transaction) => {
-          if (transaction.amount > 0 && transaction.type === "Credit") {
-            income += transaction.amount; // Credit (income)
-          } else {
-            expense += Math.abs(transaction.amount); // Debit (expense)
-          }
+        const filteredTransactions = transactions.filter((transaction) => {
+          const transactionDate = new Date(transaction.date);
+          return (
+            transactionDate.getFullYear() === selectedDate.getFullYear() &&
+            transactionDate.getMonth() === selectedDate.getMonth()
+          );
         });
 
-        // Assuming cash in hand is the remaining balance after expenses (can be adjusted as per your logic)
-        cashInHand = income - expense;
+        const income = filteredTransactions
+          .filter((t) => t.type === "Credit")
+          .reduce((sum, t) => sum + t.amount, 0);
+        const expense = filteredTransactions
+          .filter((t) => t.type === "Debit")
+          .reduce((sum, t) => sum + t.amount, 0);
 
-        setStats({ income, expense, cashInHand, transactionsCount });
+        setStats({
+          income,
+          expense,
+          cashInHand: income - expense,
+          transactionsCount: filteredTransactions.length,
+        });
       } catch (err) {
-        console.error("Error fetching transactions:", err);
+        console.error("Error fetching stats:", err);
       }
     };
 
-    fetchTransactionData();
-  }, []);
+    fetchStats();
+  }, [selectedDate]);
 
   return (
     <div className="statistics-cards">

@@ -1,5 +1,6 @@
 package edu.neu.csye6200.service;
 
+import edu.neu.csye6200.models.Transaction;
 import edu.neu.csye6200.repository.TransactionRepository;
 
 public class IncomeService {
@@ -10,9 +11,9 @@ public class IncomeService {
         this.transactionRepository = transactionRepository;
     }
 
-    // Example method to add income
-    public void addIncome(String description, double amount) {
-        System.out.println("Income added: " + description + " - $" + amount);
-        // Add logic to interact with TransactionRepository to save income
+    public void addIncome(Transaction transaction) {
+        System.out.println("Income added: " + transaction.getDescription() + " - $" + transaction.getAmount());
+        transactionRepository.save(transaction);
     }
 }
+
