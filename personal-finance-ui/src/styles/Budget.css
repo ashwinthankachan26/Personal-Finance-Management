@@ -1,0 +1,30 @@
+/* Budget.css */
+
+/* Container to wrap both Sidebar and table */
+.budget-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* The content area (table) section */
+.budget-table-container {
+  flex: 1;
+  padding: 20px;
+  margin-left: 250px; /* Adjust for sidebar width */
+  overflow-y: auto;
+}
+
+/* Style for the table */
+.budget-table {
+  width: 100%;
+}
+
+/* Optional: Add some space between the header and the table */
+.budget-header {
+  margin-bottom: 20px;
+}
+
+/* Styling Paper wrapper */
+.budget-paper {
+  padding: 20px;
+}

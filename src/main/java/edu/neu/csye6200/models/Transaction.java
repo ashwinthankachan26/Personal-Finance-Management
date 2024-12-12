@@ -1,5 +1,9 @@
 package edu.neu.csye6200.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -12,6 +16,7 @@ public class Transaction {
     private Integer transactionId;
 
     @ManyToOne
+    @JsonBackReference
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
@@ -19,10 +24,11 @@ public class Transaction {
     private Double amount;
 
     @Column(nullable = false)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate date;
 
     @Column(nullable = false)
-    private String type; // Example: INCOME or EXPENSE
+    private String type; // INCOME(Credit) or EXPENSE(Debit)
 
     private String category;
 

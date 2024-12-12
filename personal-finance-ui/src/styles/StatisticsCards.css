@@ -1,0 +1,39 @@
+.statistics-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+  gap: 20px; /* Space between cards */
+  margin: 20px 0; /* Add space above and below */
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  border-left: 5px solid transparent; /* Placeholder for colored border */
+}
+
+.stat-card[data-color="green"] {
+  border-left-color: #10b981; /* Income */
+}
+
+.stat-card[data-color="red"] {
+  border-left-color: #ef4444; /* Expenses */
+}
+
+.stat-card[data-color="blue"] {
+  border-left-color: #3b82f6; /* Cash in hand */
+}
+
+.stat-card[data-color="pink"] {
+  border-left-color: #ec4899; /* Transactions */
+}
+
+
+.stat-icon {
+  font-size: 36px;
+}

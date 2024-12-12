@@ -1,5 +1,7 @@
 package edu.neu.csye6200.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
@@ -13,6 +15,7 @@ public class Budget {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore
     private User user;
 
     @Column(nullable = false)
@@ -21,10 +24,25 @@ public class Budget {
     private String category;
 
     @Column(nullable = false)
+    @JsonProperty()
     private LocalDate startDate;
 
     @Column(nullable = false)
+    @JsonProperty()
     private LocalDate endDate;
+
+    @Override
+    public String toString() {
+        return "Budget{" +
+                "budgetId=" + budgetId +
+                ", user=" + (user != null ? user.getUserId() : null) +
+                ", limitAmount=" + limitAmount +
+                ", category='" + category + '\'' +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                '}';
+    }
+
 
     // Getters and Setters
     public Integer getBudgetId() {

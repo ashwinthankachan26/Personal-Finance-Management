@@ -1,0 +1,30 @@
+/* TransactionHistory.css */
+
+/* Container to wrap both Sidebar and table */
+.TransactionHistory-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* The content area (table) section */
+.transaction-table-container {
+  flex: 1;
+  padding: 20px;
+  margin-left: 250px; /* Adjust for sidebar width */
+  overflow-y: auto;
+}
+
+/* Style for the table */
+.transaction-table {
+  width: 100%;
+}
+
+/* Optional: Add some space between the header and the table */
+.transaction-header {
+  margin-bottom: 20px;
+}
+
+/* Styling Paper wrapper */
+.transaction-paper {
+  padding: 20px;
+}
