@@ -4,9 +4,8 @@ import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import "../styles/Header.css";
 
-const Header = () => {
+const Header = ({ selectedDate, setSelectedDate }) => {
   const [user, setUser] = useState({ name: "", email: "" });
-  const [selectedDate, setSelectedDate] = useState(new Date());
 
   useEffect(() => {
     // Retrieve user data from localStorage
@@ -19,20 +18,20 @@ const Header = () => {
   return (
     <div className="header">
       <div className="header-profile">
-        <Avatar src="https://via.placeholder.com/150" alt="Profile" />
         <div>
           <Typography variant="h6">{user.name || "Guest"}</Typography>
-          <Typography variant="body2">{user.email || "guest@example.com"}</Typography>
+          <Typography variant="body2" style={{ paddingBottom: "10px"}}>{user.email || "guest@example.com" }</Typography>
         </div>
       </div>
-      <LocalizationProvider dateAdapter={AdapterDateFns}>
-        <DatePicker
-          views={["year", "month"]}
-          value={selectedDate}
-          onChange={(newValue) => setSelectedDate(newValue)}
-          renderInput={(params) => <TextField {...params} label="Select Month" />}
-        />
-      </LocalizationProvider>
+      <LocalizationProvider dateAdapter={AdapterDateFns} style={{ paddingBottom: "10px"}}>
+              <DatePicker
+                views={["year", "month"]}
+                label="Select Month"
+                value={selectedDate}
+                onChange={(newValue) => setSelectedDate(newValue)}
+                renderInput={(params) => <TextField {...params} />}
+              />
+            </LocalizationProvider>
     </div>
   );
 };

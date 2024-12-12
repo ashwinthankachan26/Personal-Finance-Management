@@ -4,7 +4,7 @@ import axios from "axios";
 
 const COLORS = ["#f87171", "#60a5fa", "#fbbf24", "#34d399"];
 
-const ExpenseChart = () => {
+const ExpenseChart = ({ selectedDate }) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -19,36 +19,38 @@ const ExpenseChart = () => {
       }
 
       const userID = user.userId;
-      console.log("Logged-in User ID:", userID);
 
       try {
         const response = await axios.get(`http://localhost:8080/transactions/user/${userID}`);
+        const transactions = response.data;
 
-        console.log("API Response Status:", response.status);
-        console.log("Fetched Transactions:", response.data);
-
-        // Filter transactions to include only 'Debit' type
-        const debitTransactions = response.data.filter(
-          (transaction) => transaction.type === "Debit"
-        );
+        // Filter transactions by selected month and year
+        const filteredTransactions = transactions.filter((transaction) => {
+          const transactionDate = new Date(transaction.date);
+          return (
+            transactionDate.getFullYear() === selectedDate.getFullYear() &&
+            transactionDate.getMonth() === selectedDate.getMonth()
+          );
+        });
 
         // Group debit transactions by category
-        const groupedData = debitTransactions.reduce((acc, transaction) => {
-          const category = transaction.category || "Other";
-          const amount = transaction.amount;
+        const groupedData = filteredTransactions.reduce((acc, transaction) => {
+          if (transaction.type === "Debit") {
+            const category = transaction.category || "Other";
+            const amount = transaction.amount;
 
-          if (!acc[category]) {
-            acc[category] = { name: category, value: 0 };
+            if (!acc[category]) {
+              acc[category] = { name: category, value: 0 };
+            }
+
+            acc[category].value += amount;
           }
-
-          acc[category].value += amount;
           return acc;
         }, {});
 
-        console.log("Grouped Data for Chart (Debit Only):", Object.values(groupedData));
         setData(Object.values(groupedData));
       } catch (err) {
-        console.error("Error Fetching Transactions:", err.message);
+        console.error("Error fetching transactions:", err.message);
         setError(err.message);
       } finally {
         setLoading(false);
@@ -56,7 +58,8 @@ const ExpenseChart = () => {
     };
 
     fetchTransactions();
-  }, []);
+  }, [selectedDate]);
+
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;

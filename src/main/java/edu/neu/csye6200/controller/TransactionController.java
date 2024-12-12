@@ -1,7 +1,13 @@
 package edu.neu.csye6200.controller;
 
 import edu.neu.csye6200.models.Transaction;
+import edu.neu.csye6200.models.User;
+import edu.neu.csye6200.repository.TransactionRepository;
+import edu.neu.csye6200.repository.UserRepository;
+import edu.neu.csye6200.service.ExpenseService;
+import edu.neu.csye6200.service.IncomeService;
 import edu.neu.csye6200.service.TransactionService;
+import edu.neu.csye6200.service.TransactionServiceFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,11 +22,45 @@ public class TransactionController {
     @Autowired
     private TransactionService transactionService;
 
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+
     // Add a new transaction
     @PostMapping
-    public ResponseEntity<Transaction> addTransaction(@RequestBody Transaction transaction) {
-        Transaction savedTransaction = transactionService.saveTransaction(transaction);
-        return ResponseEntity.ok(savedTransaction);
+    public ResponseEntity<String> addTransaction(@RequestBody Transaction transaction) {
+        try {
+
+            System.out.println("Received Transaction: " + transaction);
+            System.out.println("Date Field: " + transaction.getDate());
+            System.out.println("User ID: " + (transaction.getUser() != null ? transaction.getUser().getUserId() : "null"));
+            User user = userRepository.findById(transaction.getUser().getUserId())
+                    .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+            transaction.setUser(user);
+
+            String type = transaction.getType();
+            TransactionServiceFactory factory = TransactionServiceFactory.getInstance();
+
+            if ("Credit".equalsIgnoreCase(type) ) {
+                IncomeService incomeService = (IncomeService) factory.createService("creditService", transactionRepository);
+                incomeService.addIncome(transaction);
+            } else if ("Debit".equalsIgnoreCase(type)) {
+                ExpenseService expenseService = (ExpenseService) factory.createService("debitService", transactionRepository);
+                expenseService.addExpense(transaction);
+            } else {
+                throw new IllegalArgumentException("Invalid transaction type: " + type);
+            }
+
+            return ResponseEntity.ok("Transaction saved successfully");
+        } catch (IllegalArgumentException e) {
+            System.err.println("Validation Error: " + e.getMessage());
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("An error occurred while processing the transaction: " + e.getMessage());
+        }
     }
 
     // Get a transaction by ID
@@ -57,8 +97,27 @@ public class TransactionController {
 
     // Delete a transaction by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTransaction(@PathVariable Integer id) {
-        transactionService.deleteTransactionById(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<String> deleteTransaction(@PathVariable Integer id) {
+        try {
+            transactionService.deleteTransactionById(id);
+            return ResponseEntity.ok("Transaction deleted successfully.");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body("Transaction not found with ID: " + id);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("An error occurred while deleting the transaction: " + e.getMessage());
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateTransaction(
+            @PathVariable Integer id, @RequestBody Transaction updatedTransaction) {
+        try {
+            transactionService.updateTransaction(id, updatedTransaction);
+            return ResponseEntity.ok("Transaction updated successfully.");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body("Transaction not found with ID: " + id);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("An error occurred while updating the transaction.");
+        }
     }
 }
